@@ -16,6 +16,7 @@ fn main() -> eframe::Result {
         options,
         Box::new(|cc| {
             cc.egui_ctx.set_visuals(egui::Visuals::dark());
+            egui_extras::install_image_loaders(&cc.egui_ctx);
 
             AnimrusTheme::apply(&cc.egui_ctx);
             Ok(Box::new(AnimrusApp::new("Learning".into())))
