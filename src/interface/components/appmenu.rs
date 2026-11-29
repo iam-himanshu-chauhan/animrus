@@ -2,9 +2,9 @@ use egui::{Color32, RichText, Stroke, Ui, Vec2};
 
 use crate::interface::theme::AnimrusTheme;
 
-pub struct Menu;
+pub struct AppMenu;
 
-impl Menu {
+impl AppMenu {
     pub fn show(ui: &mut Ui) {
         ui.centered_and_justified(|ui| {
             egui::MenuBar::new().ui(ui, |ui| {

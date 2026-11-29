@@ -156,9 +156,10 @@ impl AnimrusTheme {
     fn apply_spacing(ctx: &egui::Context) {
         let mut style = (*ctx.global_style()).clone();
 
+        // horizontal and vertical spacing between widgets
         style.spacing.item_spacing = Vec2::new(Self::ITEM_SPACING, Self::ITEM_SPACING);
 
-        style.spacing.button_padding = Vec2::new(10.0, 5.0);
+        // default minimum size of interactive widgets
         style.spacing.interact_size = Vec2::new(24.0, 24.0);
 
         ctx.set_global_style(style);

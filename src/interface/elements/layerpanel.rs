@@ -6,22 +6,36 @@ pub struct LayerPanel;
 
 impl LayerPanel {
     pub fn show(ui: &mut Ui) {
-        egui::ScrollArea::both()
-            .auto_shrink([false, false])
+        Self::header(ui);
+        Panel::separator(ui);
+        ui.add_space(10.0);
+
+        egui::ScrollArea::vertical()
+            .auto_shrink(egui::Vec2b::new(false, false))
             .show(ui, |ui| {
                 Panel::frame().show(ui, |ui| {
                     ui.vertical(|ui| {
-                        Self::header(ui);
+                        Self::layer_item(ui, "Sketch", true);
+                        Self::layer_item(ui, "Color", false);
+                        Self::layer_item(ui, "Background", false);
 
-                        Panel::separator(ui);
+                        Self::layer_item(ui, "Sketch", true);
+                        Self::layer_item(ui, "Color", false);
+                        Self::layer_item(ui, "Background", false);
+
+                        Self::layer_item(ui, "Sketch", true);
+                        Self::layer_item(ui, "Color", false);
+                        Self::layer_item(ui, "Background", false);
+
+                        Self::layer_item(ui, "Sketch", true);
+                        Self::layer_item(ui, "Color", false);
+                        Self::layer_item(ui, "Background", false);
 
                         Self::layer_item(ui, "Sketch", true);
                         Self::layer_item(ui, "Color", false);
                         Self::layer_item(ui, "Background", false);
 
                         ui.add_space(8.0);
-
-                        Panel::secondary_text(ui, "3 layers");
                     });
                 });
             });
@@ -48,8 +62,8 @@ impl LayerPanel {
         egui::Frame::new()
             .fill(background)
             .inner_margin(egui::Margin::same(8))
-            .corner_radius(4)
             .show(ui, |ui| {
+                ui.set_min_width(ui.available_width());
                 ui.horizontal(|ui| {
                     ui.label(RichText::new("⠿").color(AnimrusTheme::TEXT_SECONDARY));
 

@@ -9,7 +9,6 @@ impl Panel {
     pub fn frame() -> Frame {
         Frame::new()
             .fill(AnimrusTheme::PANEL)
-            .stroke(Stroke::new(1.0, AnimrusTheme::BORDER))
             .inner_margin(Margin::same(AnimrusTheme::PANEL_PADDING as i8))
     }
 

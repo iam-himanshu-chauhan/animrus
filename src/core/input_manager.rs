@@ -62,15 +62,15 @@ impl InputManager {
     }
 
     pub fn update(&mut self, ctx: &egui::Context) {
-        for action_data in self.actions.values_mut() {
-            let previous_state = action_data.state;
+        ctx.input(|input| {
+            for action_data in self.actions.values_mut() {
+                let previous_state = action_data.state;
 
-            let mut is_down = false;
-            let mut was_pressed = false;
-            let mut was_released = false;
-            let mut wheel_delta = egui::Vec2::ZERO;
+                let mut is_down = false;
+                let mut was_pressed = false;
+                let mut was_released = false;
+                let mut wheel_delta = egui::Vec2::ZERO;
 
-            ctx.input(|input| {
                 for binding in &action_data.bindings {
                     match binding {
                         InputBinding::Key(key) => {
@@ -78,36 +78,32 @@ impl InputManager {
                             was_pressed |= input.key_pressed(*key);
                             was_released |= input.key_released(*key);
                         }
-
                         InputBinding::MouseButton(button) => {
                             is_down |= input.pointer.button_down(*button);
                             was_pressed |= input.pointer.button_pressed(*button);
                             was_released |= input.pointer.button_released(*button);
                         }
-
                         InputBinding::MouseWheel => {
                             wheel_delta = input.smooth_scroll_delta;
                         }
                     }
                 }
-            });
 
-            action_data.value = wheel_delta;
+                action_data.value = wheel_delta;
 
-            let wheel_moved = wheel_delta != egui::Vec2::ZERO;
-
-            action_data.state = if wheel_moved || was_pressed {
-                InputState::Pressed
-            } else if is_down {
-                InputState::Held
-            } else if was_released
-                || matches!(previous_state, InputState::Pressed | InputState::Held)
-            {
-                InputState::Released
-            } else {
-                InputState::Idle
-            };
-        }
+                action_data.state = if wheel_delta != egui::Vec2::ZERO || was_pressed {
+                    InputState::Pressed
+                } else if is_down {
+                    InputState::Held
+                } else if was_released
+                    || matches!(previous_state, InputState::Pressed | InputState::Held)
+                {
+                    InputState::Released
+                } else {
+                    InputState::Idle
+                };
+            }
+        });
     }
 
     pub fn get_bindings(&self, action: &InputAction) -> Option<&[InputBinding]> {

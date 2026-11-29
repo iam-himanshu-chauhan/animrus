@@ -11,12 +11,12 @@ pub use layer::Layer;
 pub use settings::DocumentSettings;
 pub use track::Track;
 
-pub struct AniRusDocument {
+pub struct AnimRusDocument {
     pub settings: DocumentSettings,
     pub compositions: Vec<Composition>,
 }
 
-impl AniRusDocument {
+impl AnimRusDocument {
     pub fn new(settings: DocumentSettings) -> Self {
         Self {
             settings,

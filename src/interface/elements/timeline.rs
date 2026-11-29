@@ -21,7 +21,9 @@ impl Timeline {
     }
 
     fn toolbar(ui: &mut Ui) {
+        ui.add_space(10.0);
         ui.horizontal(|ui| {
+            ui.add_space(5.0);
             ui.button("⏮");
             ui.button("▶");
             ui.button("⏭");
@@ -34,6 +36,7 @@ impl Timeline {
                 ui.label(RichText::new("Frame 1").color(AnimrusTheme::TEXT_SECONDARY));
             });
         });
+        ui.add_space(10.0);
     }
 
     fn ruler(ui: &mut Ui) {
