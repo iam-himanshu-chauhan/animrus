@@ -1,5 +1,6 @@
 use crate::core::canvas_manager::CanvasManager;
 use crate::core::ui_manager::{draw_sample_artwork, show_interface};
+use crate::interface::elements::timeline::Timeline;
 
 use super::input_manager::InputManager;
 
@@ -12,6 +13,7 @@ pub struct AnimrusApp {
     document: AnimRusDocument,
     input_manager: InputManager,
     canvas_manager: CanvasManager,
+    timeline: Timeline,
 }
 
 impl AnimrusApp {
@@ -39,6 +41,7 @@ impl AnimrusApp {
             document,
             input_manager,
             canvas_manager,
+            timeline: Timeline::new(350, 24.0),
         }
     }
 }
@@ -55,7 +58,7 @@ impl eframe::App for AnimrusApp {
                 .update_canvas_texture(&ctx, &self.document);
         }
 
-        show_interface(ui);
+        show_interface(ui, &mut self.timeline);
         self.canvas_manager.show_canvas(ui, &self.input_manager);
     }
 }

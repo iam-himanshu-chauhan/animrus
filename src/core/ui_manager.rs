@@ -23,7 +23,7 @@ pub fn draw_sample_artwork(layer: &mut Layer) {
     }
 }
 
-pub fn show_interface(ui: &mut egui::Ui) {
+pub fn show_interface(ui: &mut egui::Ui, timeline: &mut Timeline) {
     // Top menu
     egui::Panel::top("top_menu")
         .resizable(false)
@@ -39,7 +39,8 @@ pub fn show_interface(ui: &mut egui::Ui) {
         .min_size(110.0)
         .max_size(420.0)
         .show(ui, |ui| {
-            Timeline::show(ui);
+            //timeline
+            timeline.show(ui);
         });
 
     // Right layers panel

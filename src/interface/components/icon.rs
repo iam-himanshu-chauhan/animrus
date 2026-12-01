@@ -4,9 +4,22 @@ use egui::{
 
 use crate::interface::theme::AnimrusTheme;
 
+macro_rules! icon_source {
+    ($name:literal) => {
+        include_image!(concat!("../../../assets/icons/", $name, ".svg"))
+    };
+}
+
 fn icon_source(name: &str) -> Option<ImageSource<'static>> {
     match name {
-        "settings" => Some(include_image!("../../../assets/icons/settings.svg")),
+        "settings" => Some(icon_source!("settings")),
+        "previous" => Some(icon_source!("previous")),
+        "play" => Some(icon_source!("play")),
+        "next" => Some(icon_source!("next")),
+        "pause" => Some(icon_source!("pause")),
+        "fit_timeline" => Some(icon_source!("fit_timeline")),
+        "zoom_in" => Some(icon_source!("zoom_in")),
+        "zoom_out" => Some(icon_source!("zoom_out")),
         _ => None,
     }
 }

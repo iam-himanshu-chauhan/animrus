@@ -1,9 +1,6 @@
 use egui::{RichText, Ui};
 
-use crate::interface::{
-    components::{icon::Icon, panel::Panel},
-    theme::AnimrusTheme,
-};
+use crate::interface::{components::panel::Panel, theme::AnimrusTheme};
 
 pub struct LayerPanel;
 
@@ -50,15 +47,6 @@ impl LayerPanel {
 
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                 if ui.small_button("⋯").clicked() {}
-
-                let resp = Icon::new("settings")
-                    .size(18.0)
-                    .hover_color(AnimrusTheme::TEXT_PRIMARY)
-                    .show(ui);
-
-                if resp.clicked() {
-                    println!("settings triggered");
-                }
             });
         });
     }

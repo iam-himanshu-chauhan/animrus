@@ -1,6 +1,6 @@
 use egui::{Color32, RichText, Stroke, Ui, Vec2};
 
-use crate::interface::theme::AnimrusTheme;
+use crate::interface::{components::icon::Icon, theme::AnimrusTheme};
 
 pub struct AppMenu;
 
@@ -92,12 +92,14 @@ impl AppMenu {
                 });
 
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                    let settings = ui.button(
-                        RichText::new("⚙")
-                            .size(17.0)
-                            .color(AnimrusTheme::TEXT_SECONDARY),
-                    );
-                    settings.on_hover_text("Settings");
+                    let resp = Icon::new("settings")
+                        .size(AnimrusTheme::ICON_SIZE)
+                        .hover_color(AnimrusTheme::TEXT_PRIMARY)
+                        .show(ui);
+
+                    if resp.clicked() {
+                        println!("settings triggered");
+                    }
                 });
             });
         });
