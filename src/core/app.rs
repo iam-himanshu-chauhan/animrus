@@ -1,5 +1,5 @@
 use crate::core::canvas_manager::CanvasManager;
-use crate::core::ui_manager::{draw_sample_artwork, show_interface};
+use crate::core::layout_manager::{draw_sample_artwork, show_interface};
 use crate::interface::elements::timeline::Timeline;
 
 use super::input_manager::InputManager;

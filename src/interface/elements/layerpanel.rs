@@ -41,6 +41,7 @@ impl LayerPanel {
             });
     }
 
+    // above the layers panel
     fn header(ui: &mut Ui) {
         ui.horizontal(|ui| {
             Panel::heading(ui, "Layers");
@@ -50,6 +51,8 @@ impl LayerPanel {
             });
         });
     }
+
+    // individual layer element
     fn layer_item(ui: &mut Ui, name: &str, selected: bool) {
         let background = if selected {
             AnimrusTheme::SELECTION

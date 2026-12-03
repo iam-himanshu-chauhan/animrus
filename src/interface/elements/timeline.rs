@@ -168,7 +168,8 @@ impl Timeline {
         geom: &TimelineGeometry,
         response: &egui::Response,
     ) {
-        if (response.dragged() || response.clicked())
+        if self.window_drag == SlidingWindowDragMode::None
+            && (response.dragged() || response.clicked())
             && let Some(pos) = response.interact_pointer_pos()
             && geom.track_rect.contains(pos)
         {
@@ -192,6 +193,7 @@ impl Timeline {
             egui::Color32::from_rgb(245, 95, 75),
         );
     }
+
     fn update_window_drag(
         &mut self,
         geom: &TimelineGeometry,
