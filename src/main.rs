@@ -1,5 +1,7 @@
-use animrus::core::app::AnimrusApp;
-use animrus::interface::theme::AnimrusTheme;
+use animrus::{
+    core::app::AnimrusApp,
+    interface::theme::{AnimrusTheme, ThemeMode},
+};
 use eframe::egui;
 
 fn main() -> eframe::Result {
@@ -18,7 +20,7 @@ fn main() -> eframe::Result {
             cc.egui_ctx.set_visuals(egui::Visuals::dark());
             egui_extras::install_image_loaders(&cc.egui_ctx);
 
-            AnimrusTheme::apply(&cc.egui_ctx);
+            AnimrusTheme::apply(&cc.egui_ctx, ThemeMode::Light);
             Ok(Box::new(AnimrusApp::new()))
         }),
     )

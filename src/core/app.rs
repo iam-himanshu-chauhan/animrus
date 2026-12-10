@@ -14,7 +14,7 @@ impl AnimrusApp {
     pub fn new() -> Self {
         Self {
             workspace: WorkSpace::new(None),
-            current_page: Page::ProjectWindow,
+            current_page: Page::DrawingApp,
             active_project: None,
         }
     }

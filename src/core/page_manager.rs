@@ -1,9 +1,6 @@
 use crate::{
-    core::app::AnimrusApp,
-    dochandler::Layer,
-    interface::{
-        components::appmenu::AppMenu, components::icon::Icon, elements::layerpanel::LayerPanel,
-        theme::AnimrusTheme,
+    core::app::AnimrusApp, dochandler::Layer, interface::{
+        components::{appmenu::AppMenu, icon::Icon}, elements::layerpanel::LayerPanel, theme::ThemeColors,
     },
 };
 
@@ -75,8 +72,8 @@ pub fn show_under_construction_page(ui: &mut Ui, section_name: &str, on_back: im
         let side_margin = ((available_width - max_width).max(32.0)) * 0.5;
 
         egui::Frame::new()
-            .fill(AnimrusTheme::SURFACE)
-            .stroke(Stroke::new(1.0, AnimrusTheme::SELECTION))
+            .fill(ThemeColors::surface(ui))
+            .stroke(Stroke::new(1.0, ThemeColors::selection(ui)))
             .corner_radius(CornerRadius::ZERO)
             .shadow(Shadow::NONE)
             .inner_margin(Margin::symmetric(36, 32))
@@ -88,19 +85,19 @@ pub fn show_under_construction_page(ui: &mut Ui, section_name: &str, on_back: im
 
                     // Top flat status badge
                     egui::Frame::new()
-                        .fill(AnimrusTheme::SELECTION)
+                        .fill(ThemeColors::selection(ui))
                         .corner_radius(CornerRadius::ZERO)
                         .shadow(Shadow::NONE)
                         .inner_margin(Margin::symmetric(10, 5))
                         .show(ui, |ui| {
                             ui.horizontal(|ui| {
                                 ui.spacing_mut().item_spacing = Vec2::new(8.0, 0.0);
-                                let _ = Icon::new("construction").size(14.0).show(ui);
+                                let _ = Icon::new("construction", ThemeColors::text_secondary(ui), ThemeColors::text_primary(ui)).size(14.0).show(ui);
                                 ui.label(
                                     RichText::new("UNDER CONSTRUCTION")
                                         .size(11.0)
                                         .strong()
-                                        .color(AnimrusTheme::TEXT_PRIMARY),
+                                        .color(ThemeColors::text_primary(ui)),
                                 );
                             });
                         });
@@ -110,7 +107,7 @@ pub fn show_under_construction_page(ui: &mut Ui, section_name: &str, on_back: im
                         RichText::new(format!("{section_name} is in active development"))
                             .size(22.0)
                             .strong()
-                            .color(AnimrusTheme::TEXT_PRIMARY),
+                            .color(ThemeColors::text_primary(ui)),
                     );
 
                     // Supporting description
@@ -120,7 +117,7 @@ pub fn show_under_construction_page(ui: &mut Ui, section_name: &str, on_back: im
                              controls for this section will arrive in an upcoming update.",
                         )
                         .size(13.5)
-                        .color(AnimrusTheme::TEXT_PRIMARY.gamma_multiply(0.75)),
+                        .color(ThemeColors::text_primary(ui).gamma_multiply(0.75)),
                     );
 
                     ui.add_space(6.0);
@@ -130,7 +127,7 @@ pub fn show_under_construction_page(ui: &mut Ui, section_name: &str, on_back: im
                     ui.painter().rect_filled(
                         divider_rect,
                         CornerRadius::ZERO,
-                        AnimrusTheme::SELECTION,
+                        ThemeColors::selection(ui),
                     );
 
                     ui.add_space(4.0);
@@ -142,9 +139,9 @@ pub fn show_under_construction_page(ui: &mut Ui, section_name: &str, on_back: im
                         let btn = egui::Button::new(
                             RichText::new("Return to Workspace")
                                 .size(13.0)
-                                .color(AnimrusTheme::TEXT_PRIMARY),
+                                .color(ThemeColors::text_primary(ui)),
                         )
-                        .fill(AnimrusTheme::SELECTION)
+                        .fill(ThemeColors::selection(ui))
                         .stroke(Stroke::NONE)
                         .corner_radius(CornerRadius::ZERO)
                         .min_size(Vec2::new(150.0, 36.0));
@@ -168,7 +165,7 @@ pub fn show_projects_page(
     on_open_project: impl FnOnce(),
 ) {
     egui::Frame::new()
-        .fill(AnimrusTheme::BACKGROUND)
+        .fill(ThemeColors::background(ui))
         .inner_margin(Margin::ZERO)
         .show(ui, |ui| {
             let available = ui.available_size();
@@ -192,17 +189,17 @@ pub fn show_projects_page(
                                         RichText::new("Manage Projects")
                                             .size(26.0)
                                             .strong()
-                                            .color(AnimrusTheme::TEXT_PRIMARY),
+                                            .color(ThemeColors::text_primary(ui)),
                                     );
 
                                     ui.add_space(22.0);
 
                                     // Create project card
                                     egui::Frame::new()
-                                        .fill(AnimrusTheme::SURFACE)
+                                        .fill(ThemeColors::surface(ui))
                                         .stroke(Stroke::new(
                                             1.0,
-                                            AnimrusTheme::SELECTION,
+                                            ThemeColors::selection(ui),
                                         ))
                                         .corner_radius(CornerRadius::ZERO)
                                         .inner_margin(Margin::same(22))
@@ -218,7 +215,7 @@ pub fn show_projects_page(
                                                 .size(21.0)
                                                 .strong()
                                                 .color(
-                                                    AnimrusTheme::TEXT_PRIMARY,
+                                                    ThemeColors::text_primary(ui),
                                                 ),
                                             );
 
@@ -230,7 +227,7 @@ pub fn show_projects_page(
                                                 )
                                                 .size(11.0)
                                                 .color(
-                                                    AnimrusTheme::TEXT_PRIMARY
+                                                    ThemeColors::text_primary(ui)
                                                         .gamma_multiply(0.65),
                                                 ),
                                             );
@@ -241,7 +238,7 @@ pub fn show_projects_page(
                                                 RichText::new("+   Create Project")
                                             .strong()
                                             )
-                                            .fill(AnimrusTheme::SELECTION)
+                                            .fill(ThemeColors::selection(ui))
                                             .stroke(Stroke::NONE)
                                             .corner_radius(CornerRadius::ZERO)
                                             .min_size(Vec2::new(165.0, 36.0));
@@ -264,7 +261,7 @@ pub fn show_projects_page(
                                                 .size(17.0)
                                                 .strong()
                                                 .color(
-                                                    AnimrusTheme::TEXT_PRIMARY,
+                                                    ThemeColors::text_primary(ui),
                                                 ),
                                         );
 
@@ -277,7 +274,7 @@ pub fn show_projects_page(
                                                 RichText::new("Open Project")
                                             .strong()
                                             )
-                                            .fill(AnimrusTheme::SELECTION)
+                                            .fill(ThemeColors::selection(ui))
                                             .stroke(Stroke::NONE)
                                             .corner_radius(CornerRadius::ZERO)
                                             .min_size(Vec2::new(165.0, 36.0));
@@ -298,10 +295,10 @@ pub fn show_projects_page(
 
                                     // Recent projects empty state card
                                     egui::Frame::new()
-                                        .fill(AnimrusTheme::SURFACE)
+                                        .fill(ThemeColors::surface(ui))
                                         .stroke(Stroke::new(
                                             1.0,
-                                            AnimrusTheme::SELECTION
+                                            ThemeColors::selection(ui)
                                                 .gamma_multiply(0.5),
                                         ))
                                         .corner_radius(CornerRadius::ZERO)
@@ -312,7 +309,7 @@ pub fn show_projects_page(
                                             );
                                             ui.vertical_centered(|ui| {
                                                 let _ =
-                                                    Icon::new("folder-open")
+                                                    Icon::new("folder-open", ThemeColors::text_secondary(ui), ThemeColors::text_primary(ui))
                                                         .size(24.0)
                                                         .show(ui);
 
@@ -324,7 +321,7 @@ pub fn show_projects_page(
                                                     )
                                                     .strong()
                                                     .color(
-                                                        AnimrusTheme::TEXT_PRIMARY,
+                                                        ThemeColors::text_primary(ui),
                                                     ),
                                                 );
 
@@ -334,7 +331,7 @@ pub fn show_projects_page(
                                                     )
                                                     .size(11.0)
                                                     .color(
-                                                        AnimrusTheme::TEXT_PRIMARY
+                                                        ThemeColors::text_primary(ui)
                                                             .gamma_multiply(
                                                                 0.6,
                                                             ),

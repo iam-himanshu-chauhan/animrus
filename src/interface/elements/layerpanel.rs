@@ -1,6 +1,6 @@
 use egui::{RichText, Ui};
 
-use crate::interface::{components::panel::Panel, theme::AnimrusTheme};
+use crate::interface::{components::panel::Panel, theme::ThemeColors};
 
 pub struct LayerPanel;
 
@@ -13,28 +13,9 @@ impl LayerPanel {
         egui::ScrollArea::vertical()
             .auto_shrink(egui::Vec2b::new(false, false))
             .show(ui, |ui| {
-                Panel::frame().show(ui, |ui| {
+                Panel::frame(ui).show(ui, |ui| {
                     ui.vertical(|ui| {
                         Self::layer_item(ui, "Sketch", true);
-                        Self::layer_item(ui, "Color", false);
-                        Self::layer_item(ui, "Background", false);
-
-                        Self::layer_item(ui, "Sketch", true);
-                        Self::layer_item(ui, "Color", false);
-                        Self::layer_item(ui, "Background", false);
-
-                        Self::layer_item(ui, "Sketch", true);
-                        Self::layer_item(ui, "Color", false);
-                        Self::layer_item(ui, "Background", false);
-
-                        Self::layer_item(ui, "Sketch", true);
-                        Self::layer_item(ui, "Color", false);
-                        Self::layer_item(ui, "Background", false);
-
-                        Self::layer_item(ui, "Sketch", true);
-                        Self::layer_item(ui, "Color", false);
-                        Self::layer_item(ui, "Background", false);
-
                         ui.add_space(8.0);
                     });
                 });
@@ -55,9 +36,9 @@ impl LayerPanel {
     // individual layer element
     fn layer_item(ui: &mut Ui, name: &str, selected: bool) {
         let background = if selected {
-            AnimrusTheme::SELECTION
+            ThemeColors::selection(ui)
         } else {
-            AnimrusTheme::SURFACE
+            ThemeColors::surface(ui)
         };
 
         egui::Frame::new()
@@ -66,11 +47,11 @@ impl LayerPanel {
             .show(ui, |ui| {
                 ui.set_min_width(ui.available_width());
                 ui.horizontal(|ui| {
-                    ui.label(RichText::new("⠿").color(AnimrusTheme::TEXT_SECONDARY));
+                    ui.label(RichText::new("⠿").color(ThemeColors::text_secondary(ui)));
 
-                    ui.label(RichText::new("◉").color(AnimrusTheme::TEXT_SECONDARY));
+                    ui.label(RichText::new("◉").color(ThemeColors::text_secondary(ui)));
 
-                    ui.label(RichText::new(name).color(AnimrusTheme::TEXT_PRIMARY));
+                    ui.label(RichText::new(name).color(ThemeColors::text_primary(ui)));
                 });
             });
 

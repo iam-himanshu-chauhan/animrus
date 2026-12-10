@@ -2,8 +2,6 @@ use egui::{
     Color32, CursorIcon, Image, ImageSource, Response, Sense, Ui, Vec2, include_image, vec2,
 };
 
-use crate::interface::theme::AnimrusTheme;
-
 macro_rules! icon_source {
     ($name:literal) => {
         include_image!(concat!("../../../assets/icons/", $name, ".svg"))
@@ -33,12 +31,12 @@ pub struct Icon {
 }
 
 impl Icon {
-    pub fn new(name: impl Into<String>) -> Self {
+    pub fn new(name: impl Into<String>, color: Color32, hover_color: Color32) -> Self {
         Self {
             name: name.into(),
             size: vec2(18.0, 18.0),
-            color: AnimrusTheme::TEXT_SECONDARY,
-            hover_color: AnimrusTheme::TEXT_PRIMARY,
+            color,
+            hover_color,
             pointer_on_hover: true,
         }
     }

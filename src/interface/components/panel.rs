@@ -1,15 +1,15 @@
 use egui::{Frame, Margin, Stroke, Ui};
 
-use crate::interface::theme::AnimrusTheme;
+use crate::interface::theme::{ThemeColors, ThemeSpacing};
 
 pub struct Panel;
 
 impl Panel {
     /// Creates a standard Animrus panel frame.
-    pub fn frame() -> Frame {
+    pub fn frame(ui: &mut Ui) -> Frame {
         Frame::new()
-            .fill(AnimrusTheme::PANEL)
-            .inner_margin(Margin::same(AnimrusTheme::PANEL_PADDING as i8))
+            .fill(ThemeColors::panel(ui))
+            .inner_margin(Margin::same(ThemeSpacing::ITEM_SPACING as i8))
     }
 
     /// Draws a panel heading.
@@ -18,7 +18,7 @@ impl Panel {
             egui::RichText::new(title)
                 .size(13.0)
                 .strong()
-                .color(AnimrusTheme::TEXT_PRIMARY),
+                .color(ThemeColors::text_primary(ui)),
         );
     }
 
@@ -32,7 +32,7 @@ impl Panel {
         ui.painter().with_clip_rect(ui.clip_rect()).hline(
             x_range,
             y,
-            Stroke::new(1.0, AnimrusTheme::BORDER),
+            Stroke::new(1.0, ThemeColors::border(ui)),
         );
 
         ui.add_space(4.0);
@@ -42,7 +42,7 @@ impl Panel {
         ui.label(
             egui::RichText::new(text)
                 .size(11.0)
-                .color(AnimrusTheme::TEXT_SECONDARY),
+                .color(ThemeColors::text_secondary(ui)),
         );
     }
 }

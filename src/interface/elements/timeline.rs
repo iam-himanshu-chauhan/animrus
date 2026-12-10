@@ -1,6 +1,6 @@
 use crate::interface::{
     components::{icon::Icon, panel::Panel},
-    theme::AnimrusTheme,
+    theme::{ThemeColors, ThemeSpacing},
 };
 
 pub struct Timeline {
@@ -428,31 +428,43 @@ impl Timeline {
         ui.horizontal(|ui| {
             ui.add_space(5.0);
 
-            if Icon::new("previous")
-                .size(AnimrusTheme::ICON_SIZE)
-                .hover_color(AnimrusTheme::TEXT_PRIMARY)
-                .show(ui)
-                .clicked()
+            if Icon::new(
+                "previous",
+                ThemeColors::text_secondary(ui),
+                ThemeColors::text_primary(ui),
+            )
+            .size(ThemeSpacing::ICON_SIZE)
+            .hover_color(ThemeColors::text_primary(ui))
+            .show(ui)
+            .clicked()
             {
                 self.playing = false;
                 self.current_frame = self.start_frame as f32;
             }
 
             let play_icon = if self.playing { "pause" } else { "play" };
-            if Icon::new(play_icon)
-                .size(AnimrusTheme::ICON_SIZE)
-                .hover_color(AnimrusTheme::TEXT_PRIMARY)
-                .show(ui)
-                .clicked()
+            if Icon::new(
+                play_icon,
+                ThemeColors::text_secondary(ui),
+                ThemeColors::text_primary(ui),
+            )
+            .size(ThemeSpacing::ICON_SIZE)
+            .hover_color(ThemeColors::text_primary(ui))
+            .show(ui)
+            .clicked()
             {
                 self.playing = !self.playing;
             }
 
-            if Icon::new("next")
-                .size(AnimrusTheme::ICON_SIZE)
-                .hover_color(AnimrusTheme::TEXT_PRIMARY)
-                .show(ui)
-                .clicked()
+            if Icon::new(
+                "next",
+                ThemeColors::text_secondary(ui),
+                ThemeColors::text_primary(ui),
+            )
+            .size(ThemeSpacing::ICON_SIZE)
+            .hover_color(ThemeColors::text_primary(ui))
+            .show(ui)
+            .clicked()
             {
                 self.playing = false;
                 let max_f = self.end_frame as f32;
@@ -463,34 +475,46 @@ impl Timeline {
 
             ui.label(
                 egui::RichText::new(format!("{} FPS", self.fps as i32))
-                    .color(AnimrusTheme::TEXT_SECONDARY),
+                    .color(ThemeColors::text_secondary(ui)),
             );
 
             let min_ppf = (ui.available_width() / self.total_frames as f32).max(1.0);
 
-            if Icon::new("zoom_out")
-                .size(AnimrusTheme::ICON_SIZE + 3.0)
-                .hover_color(AnimrusTheme::TEXT_PRIMARY)
-                .show(ui)
-                .clicked()
+            if Icon::new(
+                "zoom_out",
+                ThemeColors::text_secondary(ui),
+                ThemeColors::text_primary(ui),
+            )
+            .size(ThemeSpacing::ICON_SIZE + 3.0)
+            .hover_color(ThemeColors::text_primary(ui))
+            .show(ui)
+            .clicked()
             {
                 self.zoom_out(min_ppf);
             }
 
-            if Icon::new("zoom_in")
-                .size(AnimrusTheme::ICON_SIZE + 3.0)
-                .hover_color(AnimrusTheme::TEXT_PRIMARY)
-                .show(ui)
-                .clicked()
+            if Icon::new(
+                "zoom_in",
+                ThemeColors::text_secondary(ui),
+                ThemeColors::text_primary(ui),
+            )
+            .size(ThemeSpacing::ICON_SIZE + 3.0)
+            .hover_color(ThemeColors::text_primary(ui))
+            .show(ui)
+            .clicked()
             {
                 self.zoom_in();
             }
 
-            if Icon::new("fit_timeline")
-                .size(AnimrusTheme::ICON_SIZE + 3.0)
-                .hover_color(AnimrusTheme::TEXT_PRIMARY)
-                .show(ui)
-                .clicked()
+            if Icon::new(
+                "fit_timeline",
+                ThemeColors::text_secondary(ui),
+                ThemeColors::text_primary(ui),
+            )
+            .size(ThemeSpacing::ICON_SIZE + 3.0)
+            .hover_color(ThemeColors::text_primary(ui))
+            .show(ui)
+            .clicked()
             {
                 self.zoom_fit(ui.available_width());
             }
@@ -498,7 +522,7 @@ impl Timeline {
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                 ui.label(
                     egui::RichText::new(format!("Frame {}", self.current_frame as i32 + 1))
-                        .color(AnimrusTheme::TEXT_SECONDARY),
+                        .color(ThemeColors::text_secondary(ui)),
                 );
             });
         });
