@@ -51,7 +51,7 @@ pub fn show_drawing_page(ui: &mut egui::Ui, app: &mut AnimrusApp) {
         .max_size(420.0)
         .show(ui, |ui| {
             //timeline
-            app.timeline.show(ui);
+            app.workspace.timeline.show(ui);
         });
 
     // Right layers panel
@@ -160,4 +160,192 @@ pub fn show_under_construction_page(ui: &mut Ui, section_name: &str, on_back: im
     if go_back {
         on_back();
     }
+}
+
+pub fn show_projects_page(
+    ui: &mut Ui,
+    on_new_project: impl FnOnce(),
+    on_open_project: impl FnOnce(),
+) {
+    egui::Frame::new()
+        .fill(AnimrusTheme::BACKGROUND)
+        .inner_margin(Margin::ZERO)
+        .show(ui, |ui| {
+            let available = ui.available_size();
+            // Main content
+            let content_width = (available.x - 48.0).clamp(0.0, 820.0);
+
+            egui::ScrollArea::vertical()
+                .auto_shrink([false, false])
+                .show(ui, |ui| {
+                    ui.set_min_width(ui.available_width());
+                    ui.with_layout(
+                        egui::Layout::top_down(egui::Align::Center),
+                        |ui| {
+                            ui.add_space(20.0);
+
+                            ui.allocate_ui_with_layout(
+                                Vec2::new(content_width, 0.0),
+                                egui::Layout::top_down(egui::Align::Min),
+                                |ui| {
+                                    ui.heading(
+                                        RichText::new("Manage Projects")
+                                            .size(26.0)
+                                            .strong()
+                                            .color(AnimrusTheme::TEXT_PRIMARY),
+                                    );
+
+                                    ui.add_space(22.0);
+
+                                    // Create project card
+                                    egui::Frame::new()
+                                        .fill(AnimrusTheme::SURFACE)
+                                        .stroke(Stroke::new(
+                                            1.0,
+                                            AnimrusTheme::SELECTION,
+                                        ))
+                                        .corner_radius(CornerRadius::ZERO)
+                                        .inner_margin(Margin::same(22))
+                                        .show(ui, |ui| {
+                                            ui.set_min_width(
+                                                ui.available_width(),
+                                            );
+
+                                            ui.label(
+                                                RichText::new(
+                                                    "Start a new project",
+                                                )
+                                                .size(21.0)
+                                                .strong()
+                                                .color(
+                                                    AnimrusTheme::TEXT_PRIMARY,
+                                                ),
+                                            );
+
+                                            ui.add_space(4.0);
+
+                                            ui.label(
+                                                RichText::new(
+                                                    "Start with a blank canvas and bring your ideas to life.",
+                                                )
+                                                .size(11.0)
+                                                .color(
+                                                    AnimrusTheme::TEXT_PRIMARY
+                                                        .gamma_multiply(0.65),
+                                                ),
+                                            );
+
+                                            ui.add_space(15.0);
+
+                                            let create_btn = egui::Button::new(
+                                                RichText::new("+   Create Project")
+                                            .strong()
+                                            )
+                                            .fill(AnimrusTheme::SELECTION)
+                                            .stroke(Stroke::NONE)
+                                            .corner_radius(CornerRadius::ZERO)
+                                            .min_size(Vec2::new(165.0, 36.0));
+                                            ui.scope(|ui| {
+                                                ui.style_mut().visuals.widgets.hovered = ui.style().visuals.widgets.inactive;
+                                                ui.style_mut().visuals.widgets.active = ui.style().visuals.widgets.inactive;
+
+                                            if ui.add(create_btn).clicked() {
+                                                    on_new_project();
+                                                }
+                                            });
+                                        });
+
+                                    ui.add_space(22.0);
+
+                                    // Recent projects header
+                                    ui.horizontal(|ui| {
+                                        ui.heading(
+                                            RichText::new("Recent Projects")
+                                                .size(17.0)
+                                                .strong()
+                                                .color(
+                                                    AnimrusTheme::TEXT_PRIMARY,
+                                                ),
+                                        );
+
+                                        ui.with_layout(
+                                            egui::Layout::right_to_left(
+                                                egui::Align::Center,
+                                            ),
+                                            |ui| {
+                                               let create_btn = egui::Button::new(
+                                                RichText::new("Open Project")
+                                            .strong()
+                                            )
+                                            .fill(AnimrusTheme::SELECTION)
+                                            .stroke(Stroke::NONE)
+                                            .corner_radius(CornerRadius::ZERO)
+                                            .min_size(Vec2::new(165.0, 36.0));
+                                            ui.scope(|ui| {
+                                                ui.style_mut().visuals.widgets.hovered = ui.style().visuals.widgets.inactive;
+                                                ui.style_mut().visuals.widgets.active = ui.style().visuals.widgets.inactive;
+
+                                            if ui.add(create_btn).clicked() {
+                                                on_open_project();
+                                                }
+                                            });
+                                               
+                                               },
+                                        );
+                                    });
+
+                                    ui.add_space(10.0);
+
+                                    // Recent projects empty state card
+                                    egui::Frame::new()
+                                        .fill(AnimrusTheme::SURFACE)
+                                        .stroke(Stroke::new(
+                                            1.0,
+                                            AnimrusTheme::SELECTION
+                                                .gamma_multiply(0.5),
+                                        ))
+                                        .corner_radius(CornerRadius::ZERO)
+                                        .inner_margin(Margin::same(20))
+                                        .show(ui, |ui| {
+                                            ui.set_min_width(
+                                                ui.available_width(),
+                                            );
+                                            ui.vertical_centered(|ui| {
+                                                let _ =
+                                                    Icon::new("folder-open")
+                                                        .size(24.0)
+                                                        .show(ui);
+
+                                                ui.add_space(6.0);
+
+                                                ui.label(
+                                                    RichText::new(
+                                                        "No projects yet",
+                                                    )
+                                                    .strong()
+                                                    .color(
+                                                        AnimrusTheme::TEXT_PRIMARY,
+                                                    ),
+                                                );
+
+                                                ui.label(
+                                                    RichText::new(
+                                                        "Your recent projects will appear here.",
+                                                    )
+                                                    .size(11.0)
+                                                    .color(
+                                                        AnimrusTheme::TEXT_PRIMARY
+                                                            .gamma_multiply(
+                                                                0.6,
+                                                            ),
+                                                    ),
+                                                );
+                                            });
+                                        });
+                                },
+                            );
+                        },
+                    );
+                });
+        });
 }

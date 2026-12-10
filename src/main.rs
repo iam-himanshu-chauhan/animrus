@@ -19,7 +19,7 @@ fn main() -> eframe::Result {
             egui_extras::install_image_loaders(&cc.egui_ctx);
 
             AnimrusTheme::apply(&cc.egui_ctx);
-            Ok(Box::new(AnimrusApp::new("Learning".into())))
+            Ok(Box::new(AnimrusApp::new()))
         }),
     )
 }
