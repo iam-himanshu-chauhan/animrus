@@ -1,11 +1,14 @@
 use egui::{Color32, CornerRadius, Margin, RichText, Shadow, Stroke, Ui, Vec2};
 
-use crate::interface::{components::icon::Icon, theme::AnimrusTheme};
+use crate::{
+    core::{app::AnimrusApp, page_manager::Page},
+    interface::{components::icon::Icon, theme::AnimrusTheme},
+};
 
 pub struct AppMenu;
 
 impl AppMenu {
-    pub fn show(ui: &mut Ui) {
+    pub fn show(ui: &mut Ui, app: &mut AnimrusApp) {
         ui.ctx().style_mut_of(egui::Theme::Dark, |style| {
             Self::apply_flat_spacious_style(style);
         });
@@ -19,7 +22,7 @@ impl AppMenu {
             Self::menu_button(ui, "File", |ui| {
                 ui.set_min_width(170.0);
                 if Self::menu_item(ui, "New Project") {
-                    ui.close();
+                    app.change_page(Page::ProjectWindow);
                 }
                 if Self::menu_item(ui, "Open Project") {
                     ui.close();
