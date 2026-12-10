@@ -1,5 +1,5 @@
 use crate::core::canvas_manager::CanvasManager;
-use crate::core::layout_manager::{
+use crate::core::page_manager::{
     draw_sample_artwork, show_drawing_page, show_under_construction_page,
 };
 use crate::core::page_manager::Page;
